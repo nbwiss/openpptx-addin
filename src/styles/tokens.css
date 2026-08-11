@@ -1,0 +1,167 @@
+/*
+ * UI-7: every design decision in this project is a custom property in this
+ * file. A fork rebrands by editing values here and touching no component.
+ *
+ * UI-6 in token form: one sans stack, two weights, a 13.5px base, a 4/8px
+ * spacing scale, one accent, hairline dividers, and no shadow or gradient
+ * tokens at all — if there is no token for it, it cannot creep in.
+ */
+
+:root {
+  /* SET-4: the whole layout reflows off this, not just body copy. Every size
+     and space below is derived from it. */
+  --scale: 1;
+
+  /* Type */
+  --font-sans:
+    "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, "Helvetica Neue", Arial,
+    sans-serif;
+  --font-mono: "Cascadia Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  --weight-normal: 400;
+  --weight-strong: 600;
+
+  --fs-base: calc(13.5px * var(--scale));
+  --fs-small: calc(12px * var(--scale));
+  --fs-tiny: calc(11px * var(--scale));
+  --fs-title: calc(15px * var(--scale));
+
+  --lh-base: 1.5;
+  --lh-tight: 1.3;
+
+  /* Space — 4 and 8, and nothing between */
+  --space-1: calc(4px * var(--scale));
+  --space-2: calc(8px * var(--scale));
+  --space-3: calc(12px * var(--scale));
+  --space-4: calc(16px * var(--scale));
+  --space-6: calc(24px * var(--scale));
+  --space-8: calc(32px * var(--scale));
+
+  --radius: calc(6px * var(--scale));
+  --radius-pill: 999px;
+  --hairline: 1px;
+
+  --control-height: calc(28px * var(--scale));
+  --touch-height: calc(32px * var(--scale));
+  --icon-size: calc(16px * var(--scale));
+
+  /* Light surface. Contrast pairs here are checked against 4.5:1 (UI-10). */
+  --bg: #ffffff;
+  --bg-sunken: #f6f7f9;
+  --bg-raised: #fbfbfc;
+  --bg-hover: #f0f1f4;
+  --bg-active: #e6e8ec;
+
+  --text: #16191d;
+  --text-muted: #5b6270;
+  --text-faint: #767d8b;
+  --text-inverse: #ffffff;
+
+  --border: #dfe2e8;
+  --border-strong: #c4c9d2;
+
+  --accent: #1f6feb;
+  --accent-text: #ffffff;
+  --accent-hover: #1a5fcc;
+  --accent-subtle: #eaf1fe;
+
+  --danger: #b3261e;
+  --danger-subtle: #fdeceb;
+  --success: #1a7f4b;
+  --warning: #8a5a00;
+  --warning-subtle: #fdf3e2;
+
+  --focus-ring: 2px solid var(--accent);
+  --focus-offset: 1px;
+
+  --motion-fast: 90ms;
+  --motion-base: 160ms;
+
+  /* UI-9: below this the composer collapses its labels to icons. */
+  --compact-width: 360px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16181c;
+    --bg-sunken: #101216;
+    --bg-raised: #1c1f25;
+    --bg-hover: #242830;
+    --bg-active: #2d323c;
+
+    --text: #eceef2;
+    --text-muted: #a3abb9;
+    --text-faint: #8b93a1;
+    --text-inverse: #101216;
+
+    --border: #2c313a;
+    --border-strong: #3d434f;
+
+    --accent: #5a9bff;
+    --accent-text: #0d1117;
+    --accent-hover: #7bb0ff;
+    --accent-subtle: #17233a;
+
+    --danger: #ff8078;
+    --danger-subtle: #2c1614;
+    --success: #57cd8f;
+    --warning: #e8b45f;
+    --warning-subtle: #2b220f;
+  }
+}
+
+/* UI-8: the host wins when it tells us what it is. Set by main.ts from
+   Office.context.officeTheme; the media query above is the fallback. */
+:root[data-office-theme="dark"] {
+  --bg: #16181c;
+  --bg-sunken: #101216;
+  --bg-raised: #1c1f25;
+  --bg-hover: #242830;
+  --bg-active: #2d323c;
+  --text: #eceef2;
+  --text-muted: #a3abb9;
+  --text-faint: #8b93a1;
+  --text-inverse: #101216;
+  --border: #2c313a;
+  --border-strong: #3d434f;
+  --accent: #5a9bff;
+  --accent-text: #0d1117;
+  --accent-hover: #7bb0ff;
+  --accent-subtle: #17233a;
+  --danger: #ff8078;
+  --danger-subtle: #2c1614;
+  --success: #57cd8f;
+  --warning: #e8b45f;
+  --warning-subtle: #2b220f;
+}
+
+:root[data-office-theme="light"] {
+  --bg: #ffffff;
+  --bg-sunken: #f6f7f9;
+  --bg-raised: #fbfbfc;
+  --bg-hover: #f0f1f4;
+  --bg-active: #e6e8ec;
+  --text: #16191d;
+  --text-muted: #5b6270;
+  --text-faint: #767d8b;
+  --text-inverse: #ffffff;
+  --border: #dfe2e8;
+  --border-strong: #c4c9d2;
+  --accent: #1f6feb;
+  --accent-text: #ffffff;
+  --accent-hover: #1a5fcc;
+  --accent-subtle: #eaf1fe;
+  --danger: #b3261e;
+  --danger-subtle: #fdeceb;
+  --success: #1a7f4b;
+  --warning: #8a5a00;
+  --warning-subtle: #fdf3e2;
+}
+
+/* UI-10 */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+    --motion-base: 0ms;
+  }
+}

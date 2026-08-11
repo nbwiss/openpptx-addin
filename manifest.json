@@ -1,0 +1,103 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.17/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.17",
+  "id": "7b1a5f2c-3d4e-4a89-9c1b-2f6e8d0a4c11",
+  "version": "1.0.0",
+  "name": {
+    "short": "OpenPPTX AI",
+    "full": "OpenPPTX AI — bring-your-own-key assistant for PowerPoint"
+  },
+  "description": {
+    "short": "BYOK AI assistant that builds and edits slides in your own template.",
+    "full": "An open-source PowerPoint task pane assistant that generates decks, edits individual slides, and builds native charts and diagrams using a model API key you supply. There is no backend: requests go straight from the pane to the endpoint you configure, and nothing is logged or uploaded."
+  },
+  "developer": {
+    "name": "OpenPPTX Add-in contributors",
+    "websiteUrl": "https://github.com/nbwiss/openpptx-addin",
+    "privacyUrl": "https://github.com/nbwiss/openpptx-addin/blob/main/PRIVACY.md",
+    "termsOfUseUrl": "https://github.com/nbwiss/openpptx-addin/blob/main/LICENSE"
+  },
+  "icons": {
+    "outline": "assets/icon-32.png",
+    "color": "assets/icon-192.png"
+  },
+  "accentColor": "#1F6FEB",
+  "localizationInfo": {
+    "defaultLanguageTag": "en-us"
+  },
+  "validDomains": ["https://localhost:3000"],
+  "authorization": {
+    "permissions": {
+      "resourceSpecific": [
+        {
+          "name": "Document.ReadWrite.User",
+          "type": "Delegated"
+        }
+      ]
+    }
+  },
+  "extensions": [
+    {
+      "requirements": {
+        "scopes": ["presentation"],
+        "capabilities": [{ "name": "PowerPointApi", "minVersion": "1.3" }]
+      },
+      "runtimes": [
+        {
+          "id": "TaskPaneRuntime",
+          "type": "general",
+          "code": {
+            "page": "https://localhost:3000/taskpane.html"
+          },
+          "lifetime": "long",
+          "actions": [
+            {
+              "id": "ShowTaskpane",
+              "type": "openPage",
+              "view": "dashboard",
+              "displayName": "Open OpenPPTX AI"
+            }
+          ]
+        }
+      ],
+      "ribbons": [
+        {
+          "contexts": ["default"],
+          "tabs": [
+            {
+              "builtInTabId": "TabHome",
+              "groups": [
+                {
+                  "id": "OpenPptxGroup",
+                  "label": "OpenPPTX AI",
+                  "icons": [
+                    { "size": 16, "url": "https://localhost:3000/assets/icon-16.png" },
+                    { "size": 32, "url": "https://localhost:3000/assets/icon-32.png" },
+                    { "size": 80, "url": "https://localhost:3000/assets/icon-80.png" }
+                  ],
+                  "controls": [
+                    {
+                      "id": "OpenPptxTaskpaneButton",
+                      "type": "button",
+                      "label": "AI assistant",
+                      "icons": [
+                        { "size": 16, "url": "https://localhost:3000/assets/icon-16.png" },
+                        { "size": 32, "url": "https://localhost:3000/assets/icon-32.png" },
+                        { "size": 80, "url": "https://localhost:3000/assets/icon-80.png" }
+                      ],
+                      "supertip": {
+                        "title": "AI assistant",
+                        "description": "Open the bring-your-own-key AI assistant for this deck."
+                      },
+                      "actionId": "ShowTaskpane"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

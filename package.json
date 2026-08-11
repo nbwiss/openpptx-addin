@@ -1,0 +1,37 @@
+{
+  "name": "openpptx-addin",
+  "version": "1.0.0",
+  "private": false,
+  "description": "Open-source, bring-your-own-key AI task pane add-in for PowerPoint. No backend.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node scripts/build-manifests.mjs",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-transform-types --test test/*.test.ts",
+    "icons": "node scripts/gen-icons.mjs",
+    "certs": "office-addin-dev-certs install --machine",
+    "validate": "office-addin-manifest validate manifest.xml"
+  },
+  "dependencies": {
+    "dompurify": "^3.2.4",
+    "fflate": "^0.8.2",
+    "marked": "^15.0.6"
+  },
+  "devDependencies": {
+    "@types/jsdom": "^21.1.7",
+    "@types/office-js": "^1.0.492",
+    "@xmldom/xmldom": "^0.9.7",
+    "jsdom": "^26.0.0",
+    "office-addin-dev-certs": "^2.0.3",
+    "office-addin-manifest": "^2.0.3",
+    "pdfjs-dist": "^4.10.38",
+    "typescript": "^5.7.3",
+    "vite": "^6.0.11"
+  }
+}

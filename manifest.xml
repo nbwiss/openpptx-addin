@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--
+  Add-in-only (XML) manifest — development build, pointing at the local Vite
+  dev server. `npm run build` emits dist/manifest.xml with the production base
+  URL substituted in.
+
+  HOST-4: the microphone button uses Office.context.devicePermission, which is
+  gated by the `DevicePermissionService 1.1` requirement set. That set exists
+  only in Office on the web (Chromium). Declaring it here as a hard
+  <Requirements> entry would prevent the add-in from activating on Windows and
+  Mac desktop entirely, so it is detected at runtime instead
+  (see src/speech/permission.ts). Uncomment the line marked DEVICE-PERMISSION
+  below only if you are shipping a web-only build.
+-->
+<OfficeApp
+  xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+  xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
+  xsi:type="TaskPaneApp">
+
+  <Id>7b1a5f2c-3d4e-4a89-9c1b-2f6e8d0a4c11</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>OpenPPTX Add-in contributors</ProviderName>
+  <DefaultLocale>en-US</DefaultLocale>
+  <DisplayName DefaultValue="OpenPPTX AI" />
+  <Description DefaultValue="Bring-your-own-key AI assistant for PowerPoint. Generates and edits slides against your own template. No backend, no telemetry." />
+  <IconUrl DefaultValue="https://localhost:3000/assets/icon-64.png" />
+  <HighResolutionIconUrl DefaultValue="https://localhost:3000/assets/icon-128.png" />
+  <SupportUrl DefaultValue="https://github.com/nbwiss/openpptx-addin" />
+
+  <!--
+    Domains the pane is allowed to navigate to. Model/MCP endpoints are reached
+    with fetch(), which is not governed by AppDomains, so nothing needs to be
+    listed here for BYOK endpoints to work.
+  -->
+  <AppDomains>
+    <AppDomain>https://github.com</AppDomain>
+  </AppDomains>
+
+  <Hosts>
+    <Host Name="Presentation" />
+  </Hosts>
+
+  <!--
+    HOST-1: PowerPointApi 1.3 is the floor that lets the add-in load at all
+    (slides, shapes, tags). Everything above that — 1.5 selection, 1.8 export /
+    tables / groups, 1.9 table formatting — is feature-detected at runtime and
+    degrades rather than throwing. See src/ppt/caps.ts.
+  -->
+  <Requirements>
+    <Sets DefaultMinVersion="1.1">
+      <Set Name="PowerPointApi" MinVersion="1.3" />
+    </Sets>
+  </Requirements>
+
+  <DefaultSettings>
+    <SourceLocation DefaultValue="https://localhost:3000/taskpane.html" />
+  </DefaultSettings>
+
+  <Permissions>ReadWriteDocument</Permissions>
+
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <!-- HOST-3: shared runtime, long lifetime, so agent state survives the pane closing. -->
+    <Requirements>
+      <bt:Sets DefaultMinVersion="1.1">
+        <bt:Set Name="SharedRuntime" MinVersion="1.1" />
+        <!-- DEVICE-PERMISSION (web-only builds):
+        <bt:Set Name="DevicePermissionService" MinVersion="1.1" />
+        -->
+      </bt:Sets>
+    </Requirements>
+
+    <Hosts>
+      <Host xsi:type="Presentation">
+        <Runtimes>
+          <Runtime resid="Taskpane.Url" lifetime="long" />
+        </Runtimes>
+
+        <DesktopFormFactor>
+          <GetStarted>
+            <Title resid="GetStarted.Title" />
+            <Description resid="GetStarted.Description" />
+            <LearnMoreUrl resid="GetStarted.LearnMoreUrl" />
+          </GetStarted>
+          <FunctionFile resid="Taskpane.Url" />
+
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <OfficeTab id="TabHome">
+              <Group id="OpenPptxGroup">
+                <Label resid="Group.Label" />
+                <Icon>
+                  <bt:Image size="16" resid="Icon.16x16" />
+                  <bt:Image size="32" resid="Icon.32x32" />
+                  <bt:Image size="80" resid="Icon.80x80" />
+                </Icon>
+                <Control xsi:type="Button" id="OpenPptxTaskpaneButton">
+                  <Label resid="TaskpaneButton.Label" />
+                  <Supertip>
+                    <Title resid="TaskpaneButton.Label" />
+                    <Description resid="TaskpaneButton.Tooltip" />
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.16x16" />
+                    <bt:Image size="32" resid="Icon.32x32" />
+                    <bt:Image size="80" resid="Icon.80x80" />
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <TaskpaneId>OpenPptxTaskpane</TaskpaneId>
+                    <SourceLocation resid="Taskpane.Url" />
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+
+    <Resources>
+      <bt:Images>
+        <bt:Image id="Icon.16x16" DefaultValue="https://localhost:3000/assets/icon-16.png" />
+        <bt:Image id="Icon.32x32" DefaultValue="https://localhost:3000/assets/icon-32.png" />
+        <bt:Image id="Icon.80x80" DefaultValue="https://localhost:3000/assets/icon-80.png" />
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="Taskpane.Url" DefaultValue="https://localhost:3000/taskpane.html" />
+        <bt:Url id="GetStarted.LearnMoreUrl" DefaultValue="https://github.com/nbwiss/openpptx-addin#readme" />
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="Group.Label" DefaultValue="OpenPPTX AI" />
+        <bt:String id="TaskpaneButton.Label" DefaultValue="AI assistant" />
+        <bt:String id="GetStarted.Title" DefaultValue="OpenPPTX AI is ready" />
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="TaskpaneButton.Tooltip" DefaultValue="Open the bring-your-own-key AI assistant for this deck." />
+        <bt:String id="GetStarted.Description" DefaultValue="Open the add-in and paste your model API key to get started. Your key never leaves this device except to reach the endpoint you configure." />
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>

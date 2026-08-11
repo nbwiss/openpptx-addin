@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>OpenPPTX AI</title>
+    <!--
+      Office.js must come from Microsoft's CDN: the host checks its origin, and
+      a bundled copy is not supported. Everything else in this add-in is served
+      from wherever you deployed it, and no other origin is contacted unless
+      you configure one.
+    -->
+    <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+    <link rel="stylesheet" href="./styles/tokens.css" />
+    <link rel="stylesheet" href="./styles/app.css" />
+  </head>
+  <body>
+    <div id="root">
+      <div class="thread">
+        <p class="muted">Loading…</p>
+      </div>
+    </div>
+    <noscript>This add-in needs JavaScript.</noscript>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
